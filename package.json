@@ -14,12 +14,46 @@
     "import:omp": "node scripts/import_omp_jsonl.mjs",
     "inspect:png": "node scripts/inspect_png.mjs",
     "probe:omp": "NOESIS_DATA_DIR=${TMPDIR:-/tmp}/noesis-omp-probe omp -p --no-session --no-extensions --extension ./src/omp-extension.mjs --max-time 6 \"Reply with OK.\"",
-    "release:check": "npm test && python3 scripts/validate_bootstrap.py && node --check src/cli.mjs && node --check src/server.mjs"
+    "release:check": "npm test && python3 scripts/validate_bootstrap.py && node --check src/cli.mjs && node --check src/server.mjs",
+    "release:pack": "python3 scripts/pack_application.py"
   },
   "dependencies": {
     "qrcode": "1.5.4"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"
-  }
+  },
+  "files": [
+    "README.md",
+    "config/noesis.example.json",
+    "src/adaptation.mjs",
+    "src/archive.mjs",
+    "src/atlas.mjs",
+    "src/cli.mjs",
+    "src/contracts.mjs",
+    "src/forge.mjs",
+    "src/importer.mjs",
+    "src/lan.mjs",
+    "src/lore.mjs",
+    "src/mcp-adapter.mjs",
+    "src/omp-events.mjs",
+    "src/omp-extension.mjs",
+    "src/operations.mjs",
+    "src/pairing-policy.mjs",
+    "src/prism.mjs",
+    "src/reverie.mjs",
+    "src/server.mjs",
+    "src/service-contracts.mjs",
+    "src/service.mjs",
+    "src/store.mjs",
+    "src/web-auth.mjs",
+    "scripts/import_omp_jsonl.mjs",
+    "scripts/inspect_png.mjs",
+    "scripts/mcp-server.mjs",
+    "themes/registry.json",
+    "themes/cortex-tabs/LICENSE.txt",
+    "themes/cortex-tabs/icons.svg",
+    "themes/cortex-tabs/theme.css",
+    "themes/cortex-tabs/tokens.css"
+  ]
 }
