@@ -20,10 +20,15 @@ from lan_qr import checked_url, qr_matrix, render_matrix
 
 
 def copied_package(destination: Path, delivery_fixture: bool = False) -> Path:
-    shutil.copytree(ROOT, destination, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "*.pyc"))
     if delivery_fixture:
-        # Build a synthetic initial-delivery fixture from current files. This
-        # keeps helper tests useful while the real product statuses evolve.
+        # Model the original delivery boundary, not the modern checkout. Tests
+        # add their own unlisted files when they exercise exclusion behavior.
+        manifest = json.loads((ROOT / "MANIFEST.json").read_text())
+        for name in ["MANIFEST.json", *(entry["path"] for entry in manifest["files"])]:
+            source = safe_member(ROOT, name)
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
         for rel, key in (("planning/milestones.json", "milestones"), ("planning/backlog.json", "tasks")):
             path = destination / rel
             data = json.loads(path.read_text())
@@ -37,7 +42,6 @@ def copied_package(destination: Path, delivery_fixture: bool = False) -> Path:
         metadata["product_version"] = "unreleased"
         metadata["application_implemented"] = False
         manifest_path = destination / "MANIFEST.json"
-        manifest = json.loads(manifest_path.read_text())
         metadata["manifest_file_count"] = len(manifest["files"])
         metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
         for entry in manifest["files"]:
@@ -45,6 +49,8 @@ def copied_package(destination: Path, delivery_fixture: bool = False) -> Path:
             entry["size_bytes"] = len(data)
             entry["sha256"] = hashlib.sha256(data).hexdigest()
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    else:
+        shutil.copytree(ROOT, destination, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__", "*.pyc"))
     return destination
 
 
